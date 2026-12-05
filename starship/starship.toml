@@ -4,21 +4,34 @@
 # Inserts a blank line between shell prompts
 add_newline = false
 
-# Disable the package module, hiding it from the prompt completely
-[package]
-disabled = true
+format = """
+$directory\
+$git_branch\
+$git_state\
+$git_status\
+$fill\
+$cmd_duration\
+$python\
+$aws\
+$kubernetes\
+$env_var\
+$line_break\
+$character"""
 
-[aws]
-format = '[($symbol$profile)]($style) '
-style = 'blue'
-symbol = '☁️'
+[directory]
+read_only = " 󰌾"
 
 [git_branch]
+symbol = " "
 format = "[$branch]($style)"
 style = "bright-black"
 
+[git_state]
+format = '\([$state( $progress_current/$progress_total)]($style)\) '
+style = "bright-black"
+
 [git_status]
-format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted)](218) ($ahead_behind$stashed)]($style)"
+format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted)](218)( $ahead_behind$stashed)]($style) "
 style = "cyan"
 conflicted = "​"
 untracked = "​"
@@ -28,32 +41,31 @@ renamed = "​"
 deleted = "​"
 stashed = "≡"
 
-[git_state]
-format = '\([$state( $progress_current/$progress_total)]($style)\) '
-style = "bright-black"
-
-[nodejs]
-disabled = true
-
-[ruby]
-disabled = true
-
 [python]
-disabled = true
+symbol = " "
+format = '[(\($symbol$virtualenv\) )]($style)'
+style = "yellow"
 
-[golang]
-disabled = true
+[fill]
+symbol = " "
 
-[docker_context]
-disabled = true
+[cmd_duration]
+min_time = 5_000
+format = "[$duration]($style) "
+style = "yellow dimmed"
+
+[aws]
+format = '[($symbol$profile)]($style) '
+style = '173'
+symbol = " "
 
 [kubernetes]
 disabled = false
-format = '$symbol$context '
-contexts = [
-  { context_pattern = "orbstack", style = "purple", context_alias = "local"},
-  { context_pattern = "arn:aws:eks:eu-west-1:654190527503:cluster/eng", style = "purple", context_alias = "smd"}
-]
+symbol = "󱃾 "
+format = '[($symbol$context)]($style) '
+style = '68'
 
-[helm]
-disabled = true
+# Set by zsh/brew-notice.zsh when Homebrew has outdated packages
+[env_var.BREW_OUTDATED]
+format = "[󰏗 $env_value]($style) "
+style = "136"

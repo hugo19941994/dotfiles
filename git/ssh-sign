@@ -1,0 +1,5 @@
+#!/bin/sh
+# Git's SSH signing program: ssh-keygen, but always talking to Secretive's
+# agent (the git-signing key lives in the Secure Enclave), whatever
+# SSH_AUTH_SOCK the current terminal happens to set.
+SSH_AUTH_SOCK="$HOME/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh" exec ssh-keygen "$@"

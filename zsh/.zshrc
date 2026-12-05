@@ -1,26 +1,33 @@
 # ZSH config for interactive shells
 
-setopt correct
-setopt auto_cd
+setopt auto_cd # automatically cd into directories when typing their name
 
-# Load brew
-eval $(/opt/homebrew/bin/brew shellenv)
+# Quote URLs automatically when pasting
+autoload -Uz bracketed-paste-magic url-quote-magic
+zle -N bracketed-paste bracketed-paste-magic
+zle -N self-insert url-quote-magic
 
 # Load antidote for plugin management
-source $(brew --prefix)/opt/antidote/share/antidote/antidote.zsh
+# HOMEBREW_PREFIX comes from `brew shellenv` (.zprofile); faster than running `brew --prefix`
+source ${HOMEBREW_PREFIX:-/opt/homebrew}/opt/antidote/share/antidote/antidote.zsh
 antidote load
 
 # Custom aliases
-alias cat='bat'
+alias cat='bat --style=plain --paging=never'
 alias ls='eza -la --icons --git'
 alias htop='btop'
 alias top='btop'
 alias rm="rm -i"
 alias vi="nvim"
 alias vim="nvim"
-alias gpg2="gpg"
+alias openvpn="/Applications/OpenVPN\ Connect/OpenVPN\ Connect.app/contents/MacOS/OpenVPN\ Connect"
+alias du="dust"
+alias df="duf"
 
 # Load fzf completion
+# ctrl-t to search for files and directories
+# ctrl-r to search command history
+# alt-c to search for directories and cd into them (option+c on macOS)
 source <(fzf --zsh)
 
 # Load direnv
@@ -29,20 +36,18 @@ eval "$(direnv hook zsh)"
 # Load starship prompt
 eval "$(starship init zsh)"
 
-# Load nvm (Node Version Manager)
-export NVM_DIR="$HOME/.nvm"
-[ -s "$HOMEBREW_PREFIX/opt/nvm/nvm.sh" ] && \. "$HOMEBREW_PREFIX/opt/nvm/nvm.sh"
-[ -s "$HOMEBREW_PREFIX/opt/nvm/etc/bash_completion.d/nvm" ] && \. "$HOMEBREW_PREFIX/opt/nvm/etc/bash_completion.d/nvm"
+# Synced history across multiple computers
+eval "$(atuin init zsh)"
+HISTSIZE=10000     # in-memory, for !!, !$, fc, etc.
+SAVEHIST=0         # write nothing to ~/.zsh_history
+setopt hist_ignore_space # ignore commands that start with a space
+setopt hist_ignore_all_dups # ignore duplicates
 
-# Automatic grc usage
-[[ -s "/opt/homebrew/etc/grc.zsh" ]] && source /opt/homebrew/etc/grc.zsh
+# smarter cd
+eval "$(zoxide init zsh --cmd cd)"
 
-# Enable krew
-if [ -d "$HOME/.krew" ] ; then
-        export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
-fi
-
-export SSH_AUTH_SOCK=/Users/rt01121/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh
+# Homebrew update notice (background check)
+source ~/.config/dotfiles/zsh/brew-notice.zsh
 
 # Add dotfiles bin directory to PATH
 export PATH="$HOME/.config/dotfiles/bin:$PATH"

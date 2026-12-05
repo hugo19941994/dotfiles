@@ -11,3 +11,7 @@ trim_trailing_whitespace = true
 [*.{yaml,lua,json,toml}]
 indent_size = 2
 
+# git writes tabs when it edits these (git config --file …), so match it
+[git/{config,*.config}]
+indent_style = tab
+

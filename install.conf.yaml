@@ -4,27 +4,36 @@
   - [git submodule init]
   - [git submodule update]
   - [git submodule update --remote]
-  - [mkdir -p ~/.gnupg]
   - [mkdir -p ~/.ssh]
   - command: sudo cp macos/sudo_local /etc/pam.d/sudo_local
     if: '[ `uname` = Darwin ]'
 
 - link:
     ~/.config/nvim: nvim/
-    ~/.config/nvim/init.lua: kickstart.nvim/init.lua
-    ~/.config/nvim/lua/kickstart: kickstart.nvim/lua/kickstart
-    ~/.config/mpv: mpv/
     ~/.config/git: git/
     ~/.config/zsh: zsh/
     ~/.config/ghostty: ghostty/
     ~/.config/direnv: direnv/
-    ~/.config/gitleaks.toml: gitleaks/gitleaks.toml
     ~/.config/starship.toml: starship/starship.toml
     ~/.zshrc: zsh/.zshrc
     ~/.zshenv: zsh/.zshenv
-    ~/.irssi: irssi/
+    ~/.hushlogin: zsh/.hushlogin
+    ~/.local/bin/gopass:
+      path: gopass/gopass-keychain-wrapper
+      create: true
+      if: '[ `uname` = Darwin ]'
     ~/.ssh/config: ssh/config
-    ~/.gnupg/dirmngr.conf: gnupg/dirmngr.conf
-    ~/.gnupg/gpg-agent.conf: gnupg/gpg-agent.conf
-    ~/.gnupg/gpg.conf: gnupg/gpg.conf
+    ~/Library/Application Support/Code/User/settings.json:
+      path: vscode/settings.json
+      create: true
+      if: '[ `uname` = Darwin ]'
+    ~/Library/LaunchAgents/com.user.jumphost-tunnel.plist:
+      path: launchd/com.user.jumphost-tunnel.plist
+      create: true
+      if: '[ `uname` = Darwin ]'
+
+- shell:
+  - command: launchctl print gui/$(id -u)/com.user.jumphost-tunnel >/dev/null 2>&1 || launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.user.jumphost-tunnel.plist
+    description: Load jumphost SSH tunnel LaunchAgent
+    if: '[ `uname` = Darwin ]'
 

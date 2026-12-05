@@ -1,14 +1,64 @@
 [user]
-    email = hugoseage@gmail.com
-    name = Hugo Ferrando Seage
-    signingkey = 6CFF4486
-[push]
-    default = simple
-[commit]
-    gpgsign = true
-[fetch]
-    prune = true
-[pull]
-    rebase = false
+	email = hugoseage@gmail.com
+	name = Hugo Ferrando Seage
+	signingkey = key::ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBEUsUSKTpnmW843giiPEsGCjwLuDSqPA+qNUu2Ql3wtgcJxJ9SGIhdK/XLlaOnm0MKQhDyG3ALzZEbZJskKkAjA=
 [core]
-    hooksPath = ~/.config/dotfiles/git/hooks/
+	pager = delta
+	# No git hooks at all
+	hooksPath = /dev/null
+[init]
+	defaultBranch = main
+[commit]
+	gpgsign = true
+	verbose = true
+[tag]
+	gpgsign = true
+	sort = version:refname
+[gpg]
+	format = ssh
+[gpg "ssh"]
+	# ssh-keygen pinned to Secretive's agent, whatever SSH_AUTH_SOCK is
+	program = ~/.config/git/ssh-sign
+	allowedSignersFile = ~/.config/git/allowed_signers
+[push]
+	default = current
+	autoSetupRemote = true
+	followTags = true
+[fetch]
+	prune = true
+	pruneTags = true
+	all = true
+	parallel = 0
+[pull]
+	rebase = true
+[rebase]
+	autoStash = true
+[rerere]
+	enabled = true
+[merge]
+	tool = nvimdiff
+[diff]
+	algorithm = histogram
+	colorMoved = default
+[branch]
+	sort = -committerdate
+[log]
+	date = iso
+[interactive]
+	diffFilter = delta --color-only
+[alias]
+	# Syntax-aware diffs with difftastic (delta stays the default pager)
+	dft = -c diff.external=difft diff
+	dlog = -c diff.external=difft log --ext-diff -p
+	dshow = -c diff.external=difft show --ext-diff
+[delta]
+	side-by-side = true
+	navigate = true
+# Work email for everything in ~/workspace/, except personal/ and oss/.
+# Order matters: later includes override earlier ones.
+[includeIf "gitdir:~/workspace/"]
+	path = work.config
+[includeIf "gitdir:~/workspace/personal/"]
+	path = personal.config
+[includeIf "gitdir:~/workspace/oss/"]
+	path = personal.config

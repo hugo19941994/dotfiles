@@ -1,22 +1,20 @@
 # ZSH config for all shells
 
-# uv
-export PATH="/Users/rt01121/.local/share/../bin:$PATH"
+# Keep PATH entries unique (later prepends move an entry instead of duplicating it)
+typeset -U path PATH
+
+# uv, gopass wrapper, Postman CLI
+export PATH="$HOME/.local/bin:$PATH"
 
 # Disable Homebrew hints
 export HOMEBREW_NO_ENV_HINTS=1
-
-# Enable some docker compose features
-export BUILDKIT_INLINE_CACHE="1"
-export COMPOSE_BAKE="true"
 
 # Editor vars
 export VISUAL="nvim"
 export EDITOR="nvim"
 
-# Language vars
+# Language var
 export LANG=en_US.UTF-8
-export LC_ALL=en_US.UTF-8
 
 # XDG vars
 export XDG_CONFIG_HOME="$HOME/.config"
@@ -25,13 +23,11 @@ export XDG_DATA_HOME="$HOME/.local/share"
 
 # ZSH vars
 export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
-export HISTFILE="$XDG_DATA_HOME/zsh/history"
 export LESSHISTFILE="$XDG_CACHE_HOME/less/history"
+# less (used by git/delta, man, more): keep colours (-R), exit if it fits on one
+# screen (-F), scroll with the mouse wheel. Hold Shift to select text while in less.
+export LESS="-R -F --mouse --wheel-lines=3"
 
 # Go vars
-export GOPATH=~/.go
-export PATH=$PATH:$GOROOT/bin:$GOPATH/bin
-
-# Gimp config var
-hash gimp 2>/dev/null && export GIMP2_DIRECTORY="$XDG_CONFIG_HOME/gimp"
-
+export GOPATH="$HOME/.go"
+export PATH="$PATH:$GOPATH/bin"
