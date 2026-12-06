@@ -12,7 +12,6 @@
     ~/.config/nvim: nvim/
     ~/.config/git: git/
     ~/.config/zsh: zsh/
-    ~/.config/ghostty: ghostty/
     ~/.config/direnv: direnv/
     ~/.config/starship.toml: starship/starship.toml
     ~/.zshrc: zsh/.zshrc
