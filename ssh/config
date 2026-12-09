@@ -11,14 +11,14 @@ Host github.com
     HostKeyAlias github.com
     User git
     IdentityAgent ~/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh
-    IdentityFile ~/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/PublicKeys/aa03039b1010be7b69424299f22792bb.pub
+    IdentityFile ~/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/PublicKeys/d1a7b6c8dfc018f8b34aff343416f750.pub
     IdentitiesOnly yes
 
 Host pi
     HostName 192.168.0.58
     User hfs
-    IdentityFile ~/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/PublicKeys/96b62b573ee316f931d7ddf1d6d517de.pub
-    IdentityAgent ~//Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh
+    IdentityFile ~/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/PublicKeys/60d19e1b8b1edd906809b19caf762239.pub
+    IdentityAgent ~/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh
     IdentitiesOnly yes
 
 Host storagebox
@@ -26,12 +26,12 @@ Host storagebox
     Port 23
     User u341051
     IdentityAgent ~/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh
-    IdentityFile ~//Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/PublicKeys/68eccff9411076c733cfc8d222d80d57.pub
+    IdentityFile ~/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/PublicKeys/82d8468d8c96221dd2048870b2244288.pub
     IdentitiesOnly yes
 
 Host octo
     HostName octo
     User root
     IdentityAgent ~/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh
-    IdentityFile ~/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/PublicKeys/b8905aa9eacd355b67f41846e1b8cae6.pub
+    IdentityFile ~/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/PublicKeys/471ea2d8503fa73b05ce71e0fe5ffc2e.pub
     IdentitiesOnly yes

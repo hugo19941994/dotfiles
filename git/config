@@ -1,7 +1,7 @@
 [user]
 	email = hugoseage@gmail.com
 	name = Hugo Ferrando Seage
-	signingkey = key::ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBEUsUSKTpnmW843giiPEsGCjwLuDSqPA+qNUu2Ql3wtgcJxJ9SGIhdK/XLlaOnm0MKQhDyG3ALzZEbZJskKkAjA=
+	signingkey = key::ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBOktJdEbPCs0aBS9PzE9yBHFgcV2O0wac+3MV2qztK1N9ygpyeWZaUwQpIn2/qE6c/sFvdNQsnObmemmMapmC/ZdlCCWgVBdqbeUZ0nhcHA2AwfaaSorXIKMyIWdCMi3dA==
 [core]
 	pager = delta
 	# No git hooks at all
