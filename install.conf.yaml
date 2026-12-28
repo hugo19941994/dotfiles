@@ -35,4 +35,6 @@
   - command: launchctl print gui/$(id -u)/com.user.jumphost-tunnel >/dev/null 2>&1 || launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.user.jumphost-tunnel.plist
     description: Load jumphost SSH tunnel LaunchAgent
     if: '[ `uname` = Darwin ]'
-
+  - command: defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
+    description: Don't write .DS_Store files to network shares (takes effect at next login)
+    if: '[ `uname` = Darwin ]'
